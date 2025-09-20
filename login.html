@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login with Google | Swadisht Pav</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+      // Firebase Config
+      const firebaseConfig = {
+        apiKey: "AIzaSyAeln3h-HBml8gpKWSYmoTzDas2gk0vF_U",
+        authDomain: "swadishtpav.firebaseapp.com",
+        projectId: "swadishtpav",
+        storageBucket: "swadishtpav.firebasestorage.app",
+        messagingSenderId: "133201311812",
+        appId: "1:133201311812:web:ef54c34aa260b093892411",
+        measurementId: "G-1H68W70PNB",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+
+      // Auto redirect if already logged in
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          document.getElementById("loginMsg").textContent =
+            "✅ Welcome " + user.displayName;
+          setTimeout(() => (window.location.href = "index.html"), 1000);
+        }
+      });
+
+      // Google Sign-in
+      window.googleLogin = async () => {
+        try {
+          await signInWithPopup(auth, provider);
+          document.getElementById("loginMsg").textContent =
+            "✅ Login successful!";
+          setTimeout(() => (window.location.href = "index.html"), 1200);
+        } catch (error) {
+          console.error(error);
+          document.getElementById("loginMsg").textContent =
+            "❌ " + error.message;
+        }
+      };
+    </script>
+  </head>
+  <body class="flex items-center justify-center h-screen bg-yellow-50">
+    <div class="bg-white shadow-lg rounded-xl p-6 w-full max-w-md text-center">
+      <h2 class="text-xl font-bold mb-4">Login with Google</h2>
+
+      <button
+        onclick="googleLogin()"
+        class="w-full bg-red-600 text-white py-2 rounded flex items-center justify-center gap-2"
+      >
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt="Google"
+          class="w-5 h-5"
+        />
+        Continue with Google
+      </button>
+
+      <p id="loginMsg" class="mt-3 text-center text-gray-700"></p>
+    </div>
+  </body>
+</html>
